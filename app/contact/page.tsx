@@ -10,6 +10,7 @@ import PageHero from '@/components/ui/PageHero';
 import WhatsAppButton from '@/components/ui/WhatsAppButton';
 import FaqBlock from '@/components/ui/FaqBlock';
 import { siteConfig } from '@/lib/data';
+import { measureLead } from '@/lib/openai-pixel';
 
 interface ContactItem {
   icon: typeof Phone;
@@ -87,6 +88,9 @@ export default function ContactPage() {
         const data = await res.json().catch(() => ({}));
         throw new Error(data?.error || 'Could not send your message — please call us instead.');
       }
+      // Only saved leads carry an id; submissions dropped as spam don't.
+      const saved = await res.json().catch(() => null);
+      if (saved?.id) measureLead(saved.id);
       setStatus('sent');
       setFormData({ name: '', email: '', phone: '', message: '' });
     } catch (err) {

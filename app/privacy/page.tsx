@@ -14,7 +14,7 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout title="Privacy Policy" updated="March 13, 2024">
+    <LegalLayout title="Privacy Policy" updated="December 16, 2026">
       <p>
         This Privacy Policy describes our policies and procedures on the collection, use and disclosure of your
         information when you use the Service and tells you about your privacy rights and how the law protects you.
@@ -104,6 +104,16 @@ export default function PrivacyPage() {
         sent.
       </p>
 
+      <h3>Advertising Measurement</h3>
+      <p>
+        We advertise in ChatGPT and use the OpenAI measurement pixel to understand whether those adverts lead to visits
+        and enquiries. The pixel shares information with OpenAI about your activity on our Website, such as pages viewed,
+        booking, WhatsApp and phone links clicked, and whether an enquiry was sent. It may also share contact details you
+        enter on the Website in a hashed form, to help match enquiries to adverts. It sets two cookies:{' '}
+        <strong>__oppref</strong>, which remembers the advert click for up to 30 days, and <strong>__obref</strong>, a
+        random browser reference kept for up to 365 days. You can block or delete these cookies in your browser settings.
+      </p>
+
       <h2>Use of Your Personal Data</h2>
       <p>The Company may use Personal Data for the following purposes:</p>
       <ul>
@@ -112,6 +122,7 @@ export default function PrivacyPage() {
         <li>To contact you regarding your reservation, updates or related services.</li>
         <li>To respond to your enquiries and customer support requests.</li>
         <li>For analysis, identifying usage trends and improving our Service.</li>
+        <li>To measure the performance of our advertising.</li>
       </ul>
 
       <h2>Security of Your Personal Data</h2>

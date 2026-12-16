@@ -4,6 +4,8 @@ import './globals.css';
 import { siteConfig, INDEXABLE } from '@/lib/data';
 import ClientLayout from '@/components/providers/ClientLayout';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
+import OpenAIPixel from '@/components/analytics/OpenAIPixel';
+import OpenAIPixelEvents from '@/components/analytics/OpenAIPixelEvents';
 
 /* Retreat theme — Onest (clean modern sans, variable) for body/headings;
    Hurricane (handwritten script) for signature accent words. */
@@ -101,6 +103,7 @@ export default function RootLayout({
     <html lang="en" className={fontVars} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: preLoaderScript }} />
+        <OpenAIPixel />
         {/* The splash logo is the LCP element on first visits — preload it so
             it never queues behind other assets. 15KB, cached thereafter. */}
         <link
@@ -143,6 +146,7 @@ export default function RootLayout({
         </div>
         <ClientLayout>{children}</ClientLayout>
         <GoogleAnalytics />
+        <OpenAIPixelEvents ignoredPhone={siteConfig.contact.phoneHr} />
       </body>
     </html>
   );
