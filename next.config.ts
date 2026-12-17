@@ -106,6 +106,7 @@ const nextConfig: NextConfig = {
       // ── Legacy URLs still surfacing in Search Console as 404 (Nov 2026) ──
       { source: '/4064-2', destination: '/', permanent: true },
       { source: '/rooms-and-suites', destination: '/rooms', permanent: true },
+      { source: '/blog/tag/travel%20guide', destination: '/blog/tag/travel-guide', permanent: true },
       { source: '/blog/bhimbetka-ruins-guide', destination: '/blog/bhimbetka-rock-shelters-guide', permanent: true },
       { source: '/blog/family-resorts-in-bhopal', destination: '/blog/family-resorts-near-bhopal', permanent: true },
       { source: '/blog/things-to-do-bhopal-weekend', destination: '/blog/things-to-do-in-bhopal-weekend', permanent: true },

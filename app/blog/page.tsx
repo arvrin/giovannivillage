@@ -6,7 +6,7 @@ import Footer from '@/components/layout/Footer';
 import Container from '@/components/ui/Container';
 import SectionHeader from '@/components/ui/SectionHeader';
 import WhatsAppButton from '@/components/ui/WhatsAppButton';
-import { getAllPosts, getAllTags } from '@/lib/blog';
+import { getAllPosts, getAllTags, tagSlug } from '@/lib/blog';
 
 export const metadata: Metadata = {
   title: 'The Journal',
@@ -118,7 +118,7 @@ export default function BlogIndex() {
                   {tags.map((t) => (
                     <Link
                       key={t}
-                      href={`/blog/tag/${encodeURIComponent(t.toLowerCase())}`}
+                      href={`/blog/tag/${tagSlug(t)}`}
                       className="rounded-full bg-[var(--color-background-secondary)] px-4 py-1.5 text-xs uppercase tracking-[0.14em] text-[var(--color-text-secondary)] transition hover:bg-[var(--color-bronze)]/10 hover:text-[var(--color-bronze)]"
                     >
                       {t}

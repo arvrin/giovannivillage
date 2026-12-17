@@ -113,6 +113,14 @@ export function getAllTags(): string[] {
   return [...tags].sort();
 }
 
+/**
+ * URL segment for a tag: "Travel Guide" → "travel-guide". Hyphenated because
+ * prerendered paths containing an encoded space 404 on Vercel.
+ */
+export function tagSlug(tag: string): string {
+  return tag.trim().toLowerCase().replace(/\s+/g, '-');
+}
+
 /** Suggest 3 next posts to read — same tag overlap, exclude current. */
 export function getRelatedPosts(slug: string, limit = 3): PostListing[] {
   const all = getAllPosts();

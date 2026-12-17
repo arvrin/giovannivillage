@@ -7,10 +7,10 @@ import Footer from '@/components/layout/Footer';
 import Container from '@/components/ui/Container';
 import SectionHeader from '@/components/ui/SectionHeader';
 import WhatsAppButton from '@/components/ui/WhatsAppButton';
-import { getAllPosts, getAllTags } from '@/lib/blog';
+import { getAllPosts, getAllTags, tagSlug } from '@/lib/blog';
 
 export async function generateStaticParams() {
-  return getAllTags().map((t) => ({ tag: encodeURIComponent(t.toLowerCase()) }));
+  return getAllTags().map((t) => ({ tag: tagSlug(t) }));
 }
 
 export async function generateMetadata({
@@ -19,11 +19,12 @@ export async function generateMetadata({
   params: Promise<{ tag: string }>;
 }): Promise<Metadata> {
   const { tag } = await params;
-  const decoded = decodeURIComponent(tag);
-  const title = `${decoded[0].toUpperCase()}${decoded.slice(1)} — The Journal`;
+  const label = getAllTags().find((t) => tagSlug(t) === tag);
+  if (!label) return {};
+  const title = `${label} — The Journal`;
   return {
     title,
-    description: `Stories tagged "${decoded}" from the Giovanni Village journal.`,
+    description: `Stories tagged "${label}" from the Giovanni Village journal.`,
     alternates: { canonical: `/blog/tag/${tag}` },
   };
 }
@@ -37,13 +38,12 @@ function formatDate(iso: string): string {
 
 export default async function BlogTagPage({ params }: { params: Promise<{ tag: string }> }) {
   const { tag } = await params;
-  const decoded = decodeURIComponent(tag).toLowerCase();
-  const posts = getAllPosts().filter((p) =>
-    p.frontmatter.tags.some((t) => t.toLowerCase() === decoded),
-  );
-  if (posts.length === 0) notFound();
+  const label = getAllTags().find((t) => tagSlug(t) === tag);
+  if (!label) notFound();
 
-  const label = `${decoded[0].toUpperCase()}${decoded.slice(1)}`;
+  const posts = getAllPosts().filter((p) =>
+    p.frontmatter.tags.some((t) => tagSlug(t) === tag),
+  );
 
   return (
     <>

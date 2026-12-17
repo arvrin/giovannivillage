@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig, rooms, venues } from '@/lib/data';
-import { getAllPosts, getAllTags } from '@/lib/blog';
+import { getAllPosts, getAllTags, tagSlug } from '@/lib/blog';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -57,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
   const blogTagRoutes: MetadataRoute.Sitemap = getAllTags().map((t) => ({
-    url: `${base}/blog/tag/${encodeURIComponent(t.toLowerCase())}`,
+    url: `${base}/blog/tag/${tagSlug(t)}`,
     lastModified,
     changeFrequency: 'monthly',
     priority: 0.5,
